@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  # Base de datos PostgreSQL
+  postgres:
+    image: postgres:16-alpine
+    container_name: plc-audit-db
+    environment:
+      POSTGRES_DB: plc_audit
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secure_password_here
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API del Sistema de Auditoría
+  api:
+    build: .
+    container_name: plc-audit-api
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: plc_audit
+      DB_USER: postgres
+      DB_PASSWORD: secure_password_here
+      PLC_HOST: 192.168.1.100  # Cambiar según tu red
+      PLC_PORT: 502
+      API_HOST: 0.0.0.0
+      API_PORT: 5000
+      API_KEY: sk-your-secure-api-key
+      DEBUG: 'False'
+    ports:
+      - "5000:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+  # pgAdmin para gestionar BD (opcional)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: plc-audit-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    name: plc-audit-network

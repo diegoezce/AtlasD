@@ -1,0 +1,49 @@
+{
+  "name": "plc-audit-system",
+  "version": "1.0.0",
+  "description": "Sistema de Control y Auditoría para Robots PLC - Production Ready",
+  "keywords": ["PLC", "SCADA", "Audit", "Industrial", "Modbus", "OPC-UA", "Python", "React"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tuusuario/plc-audit-system.git"
+  },
+  "scripts": {
+    "install": "pip install -r requirements.txt && npm install",
+    "dev": "python api_plc_audit.py & npm start",
+    "docker": "docker-compose up -d",
+    "docker-logs": "docker-compose logs -f",
+    "docker-stop": "docker-compose down",
+    "test": "python test_plc_simulator.py",
+    "db-init": "psql -U postgres -d plc_audit -f init.sql",
+    "lint": "pylint plc_audit_system.py api_plc_audit.py",
+    "format": "black plc_audit_system.py api_plc_audit.py"
+  },
+  "engines": {
+    "python": ">=3.9",
+    "node": ">=16"
+  },
+  "author": "Automatización Industrial",
+  "license": "MIT",
+  "directories": {
+    "backend": "./",
+    "frontend": "./dashboard",
+    "docs": "./docs"
+  },
+  "vscode": {
+    "extensions": [
+      "ms-python.python",
+      "ms-python.vscode-pylance",
+      "charliermarsh.ruff",
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "ms-azuretools.vscode-docker"
+    ],
+    "settings": {
+      "python.defaultInterpreterPath": "${workspaceFolder}/venv/bin/python",
+      "python.linting.enabled": true,
+      "python.linting.pylintEnabled": true,
+      "editor.formatOnSave": true,
+      "editor.defaultFormatter": "ms-python.python"
+    }
+  }
+}

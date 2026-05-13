@@ -1,0 +1,19 @@
+# Sistema de Control y Auditoría para Robots PLC
+# ===============================================
+
+# Base de datos
+psycopg2-binary==2.9.12
+
+# Conexión con PLCs
+pymodbus==3.5.0
+opcua==0.98.13
+
+# API Web
+Flask==3.0.0
+flask-cors==4.0.0
+python-dotenv==1.0.0
+
+# Desarrollo (opcional)
+pytest==7.4.3
+black==23.12.1
+pylint==3.0.3
